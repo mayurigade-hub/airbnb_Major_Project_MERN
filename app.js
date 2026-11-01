@@ -4,6 +4,12 @@ const ejs = require('ejs');
 const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
 const session = require('express-session');
+const flash = require("connect-flash");
+
+
+const mongoose = require('mongoose');
+const path = require('path');
+const ExpressError = require('./utils/ExpressError');
 
 const sessionOptions = { 
     secret: "mysecretcode",
@@ -17,11 +23,12 @@ const sessionOptions = {
 }
 
 app.use(session(sessionOptions));
+app.use(flash());
 
-const mongoose = require('mongoose');
-const path = require('path');
-const ExpressError = require('./utils/ExpressError');
-
+app.use((req, res, next) => {
+    res.locals.successMsg = req.flash('success');
+    next();
+});
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
