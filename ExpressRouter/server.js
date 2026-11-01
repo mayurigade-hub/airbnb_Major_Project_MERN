@@ -2,11 +2,40 @@ const express = require('express');
 const app = express();
 const session = require('express-session');
 
-app.use(session({ secret: "mysecretkey" }));
+app.use(session({ 
+    secret: "mysecretkey",
+    unsave: false,
+    saveUninitialized: true,
+}));
 
-app.get('/test', (req, res) => {
-      res.send("test  suuccessful");
+//What is session?
+//A session is a way to store information (in variables) to be used across multiple pages. Unlike cookies, the information is not stored on the users computer. A session creates a unique identifier for each user and stores data on the server side. This allows you to maintain state and track user interactions across different requests and pages within a web application.
+
+//What is express-session?
+//express-session is a middleware for Express.js that provides session management capabilities. It allows you to create and manage user sessions in your web application. With express-session, you can store data on the server side and associate it with a unique session ID that is sent to the client as a cookie. This enables you to maintain state and track user interactions across multiple requests and pages.
+
+//What is secret: "mysecretkey"
+//Used to sign the session ID cookie so that tampering with it can be detected.
+// In production, keep the secret in an environment variable rather than hardcoding it.
+
+//What is resave: false
+// Controls whether the session should be saved back to the session store even if it was never modified during the request. Setting this to false can help reduce unnecessary session store writes and improve performance, especially in scenarios where sessions are frequently accessed but not modified.
+
+//What is saveUninitialized: true
+// Controls whether a session that is "uninitialized" (new but not modified) should be saved to the store. Setting this to true can be useful for implementing login sessions, but it may also result in storing unnecessary session data for users who don't log in or interact with the application.
+
+app.get('req.seesion', (req, res) => {
+    if(req.session.count){
+        req.session.count++;
+    } else {
+        req.session.count = 1;
+    }
+    res.send(`You have visited this page ${req.session.count} times.`);
 });
+
+// app.get('/test', (req, res) => {
+//       res.send("test  suuccessful");
+// });
 
 // const cookieParser = require('cookie-parser');
 // // app.use(cookieParser());
