@@ -2,12 +2,25 @@ const express = require('express');
 const app = express();
 const session = require('express-session');
 
-app.use(session({ 
+const sessionOptions = { 
     secret: "mysecretkey",
-    unsave: false,
+    resave: false,
     saveUninitialized: true,
-}));
+}
 
+app.use(session(sessionOptions));
+
+app.get('/register' , (req, res) => {
+    let { name = "anonymous" } = req.query;
+    res.session.name = name;
+    res.send(name);
+    res.redirect('/login');
+});
+
+app.get('/login', (req, res) => {
+    console.log(`Hello ${req.session.name}`);
+});
+ 
 //What is session?
 //A session is a way to store information (in variables) to be used across multiple pages. Unlike cookies, the information is not stored on the users computer. A session creates a unique identifier for each user and stores data on the server side. This allows you to maintain state and track user interactions across different requests and pages within a web application.
 
