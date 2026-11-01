@@ -9,7 +9,6 @@ const passport = require('passport');
 const LocalStrategy = require('passport-local');
 const User = require('./models/user');
 
-
 const mongoose = require('mongoose');
 const path = require('path');
 const ExpressError = require('./utils/ExpressError');
@@ -58,11 +57,16 @@ async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/wanderlust');
 }
 
-const listings = require('./Routes/listing.js');
-const reviews = require('./Routes/review.js');
+const listingsRouter = require('./Routes/listing.js');
+const reviewsRouter = require('./Routes/review.js');
+const usersRouter = require('./Routes/user.js');
+
+app.use('/listings', listingsRouter);
+app.use('/listings/:id/reviews', reviewsRouter);
+app.use('/', usersRouter);
 
 //creating a demo user for testing the authentication system
-app.get('demouser', async(req, res) => {
+app.get('/demouser', async(req, res) => {
     let fakeUser = new User({
     username: 'demoUser',
     email: 'abc@gmail.com'
@@ -71,6 +75,7 @@ app.get('demouser', async(req, res) => {
 //Syntax for registering a new user using passport-local-mongoose
 //User.register(user, password, callback) is a method provided by the passport-local-mongoose package that simplifies the process of registering a new user with a username and password. It handles hashing the password and storing the user in the database.
 let registeredUser = await User.register(fakeUser, 'demoPassword');
+res.send(registeredUser);
 console.log(registeredUser);
 });
 
