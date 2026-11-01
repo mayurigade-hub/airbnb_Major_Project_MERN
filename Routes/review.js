@@ -1,9 +1,9 @@
 const express = require('express');
 const router = express.Router({ mergeParams: true });
-const wrapAsync = require('./utils/wrapAsync');
-const ExpressError = require('./utils/ExpressError');
-const { reviewSchema } = require('./schema.js');
-const Review = require('./models/review');
+const wrapAsync = require('../utils/wrapAsync');
+const ExpressError = require('../utils/ExpressError');
+const { reviewSchema } = require('../schema.js');
+const Review = require('../models/review');
 
 const validateReview = (req, res, next) => {
     let { error } = reviewSchema.validate(req.body);
@@ -17,7 +17,7 @@ const validateReview = (req, res, next) => {
 
 //reviews
 //Post route for creating a new review
-app.post('/', validateReview, wrapAsync(async (req, res) => {
+router.post('/', validateReview, wrapAsync(async (req, res) => {
    let listing = await Listing.findById(req.params.id);
    let newReview = new Review(req.body.review);
    
@@ -29,7 +29,7 @@ app.post('/', validateReview, wrapAsync(async (req, res) => {
 }));
 
 //Delete Review route 
-app.delete('/:reviewId', wrapAsync(async (req, res) => {
+router.delete('/:reviewId', wrapAsync(async (req, res) => {
     const { id, reviewId } = req.params;
     await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
     await Review.findByIdAndDelete(reviewId);

@@ -3,6 +3,15 @@ const app = express();
 const ejs = require('ejs'); 
 const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
+const session = require('express-session');
+
+const sessionOptions = { 
+    secret: "mysecretcode",
+    resave: false,
+    saveUninitialized: true,
+}
+
+app.use(session(sessionOptions));
 
 const mongoose = require('mongoose');
 const path = require('path');
