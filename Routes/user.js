@@ -25,4 +25,20 @@ router.post(
     })
 );
 
+router.get('/login', (req, res) => {
+    res.render("User/login.ejs");
+});
+
+router.post(
+    "/login",
+    passport.authenticate("local", {
+        failureRedirect: "/login",
+        failureFlash: true,
+    }),
+    async (req, res) => {
+        req.flash("success", "Welcome back to Wanderlust!");
+        res.redirect("/listings");
+    }
+);
+
 module.exports = router;
