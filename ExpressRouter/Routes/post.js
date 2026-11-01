@@ -1,24 +1,26 @@
 const express = require('express');
 const router = express.Router();
 
-
 //POST
 //Index 
-app.get('/posts', (req, res) => {
-    res.send('GET for users');
+router.get('/', (req, res) => {
+    res.send('GET for posts');
 });
 
 //Show 
-app.get('/posts/:id', (req, res) => {
-    res.send('GET for users id');
+router.get('/:id', (req, res) => {
+    res.send('GET for posts id');
 });
 
 //POST
-app.post('/posts', (req, res) => {
-    res.send('POST for users');
+router.post('/', (req, res) => {
+    res.send('POST for posts');
 });
 
 //DELETE 
-app.delete('/posts/:id', (req, res) => {
-    res.send('DELETE for users id');
+router.delete('/:id', (req, res) => {
+    res.send('DELETE for posts id');
 });
+
+
+module.exports = router;
