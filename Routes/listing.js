@@ -56,6 +56,7 @@ router.put('/:id',
     wrapAsync(async (req, res) => {
     const { id } = req.params;
     const updatedListing = await Listing.findByIdAndUpdate(id, req.body.listing, { new: true });
+    req.flash('success', 'Successfully updated the listing');
     res.redirect(`/listings/${updatedListing._id}`);
 }));
 
@@ -63,6 +64,7 @@ router.put('/:id',
 router.delete('/:id', wrapAsync(async (req, res) => {
     const { id } = req.params;
     await Listing.findByIdAndDelete(id);
+    req.flash('success', 'Successfully deleted the listing');
     res.redirect('/listings');
 }));
 
