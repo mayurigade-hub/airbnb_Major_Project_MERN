@@ -30,6 +30,10 @@ router.get('/new', (req, res) => {
 router.get('/:id', wrapAsync(async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findById(id).populate('reviews');
+        if (!listing) {
+        req.flash('error', 'Listing not found');
+        return res.redirect('/listings');
+    }
     res.render('listings/show.ejs', { listing });
 }));
 
@@ -47,6 +51,10 @@ router.post('/',
 router.get('/:id/edit', wrapAsync(async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findById(id);
+        if (!listing) {
+        req.flash('error', 'Listing not found');
+        return res.redirect('/listings');
+    }
     res.render('listings/edit.ejs', { listing });
 }));
 
@@ -63,7 +71,7 @@ router.put('/:id',
 //Delete route
 router.delete('/:id', wrapAsync(async (req, res) => {
     const { id } = req.params;
-    await Listing.findByIdAndDelete(id);
+    const listing = await Listing.findByIdAndDelete(id);
     req.flash('success', 'Successfully deleted the listing');
     res.redirect('/listings');
 }));
