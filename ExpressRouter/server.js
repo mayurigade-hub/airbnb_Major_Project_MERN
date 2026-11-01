@@ -16,16 +16,26 @@ const sessionOptions = {
 app.use(session(sessionOptions));
 app.use(flash());
 
+app.use((req, res, next) => {
+    res.locals.successMsg = req.flash('success');
+    res.locals.errorMsg = req.flash('error');
+    next(); 
+});
+
 app.get('/register' , (req, res) => {
     let { name = "anonymous" } = req.query;
     req.session.name = name;
-    req.flash('success', 'Successfully registered');
+    if(name === "anonymous") {
+        req.flash('error', 'Name cannot be anonymous');
+    } else {
+        req.flash('success', 'Successfully registered');
+    }
     res.redirect('/login'); 
 });
 
 
 app.get('/login', (req, res) => {
-    res.render('views.ejs', { name: req.session.name, messages: req.flash('success') });
+    res.render('views.ejs', { name: req.session.name });
 });
  
 //What is session?
