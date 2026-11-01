@@ -61,17 +61,23 @@ async function main() {
 const listings = require('./Routes/listing.js');
 const reviews = require('./Routes/review.js');
 
-app.use('/listings', listings);
-app.use('/listings/:id/reviews', reviews);
+//creating a demo user for testing the authentication system
+app.get('demouser', async(req, res) => {
+    let fakeUser = new User({
+    username: 'demoUser',
+    email: 'abc@gmail.com'
+});
 
-app.all('*splat', (req, res, next) => {
-    next(new ExpressError('Page Not Found', 404));
+//Syntax for registering a new user using passport-local-mongoose
+//User.register(user, password, callback) is a method provided by the passport-local-mongoose package that simplifies the process of registering a new user with a username and password. It handles hashing the password and storing the user in the database.
+let registeredUser = await User.register(fakeUser, 'demoPassword');
+console.log(registeredUser);
 });
 
 app.use((err, req, res, next) => {
     let { statusCode = 500, message = 'Something went wrong' } = err;
     res.status(statusCode).render('listings/error.ejs', { message, statusCode });
-})
+});
 
 app.listen(8080, () => {
     console.log('Server is running on port 8080');
