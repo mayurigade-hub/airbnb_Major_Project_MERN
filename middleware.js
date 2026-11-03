@@ -1,4 +1,5 @@
 const Listing = require('./models/listing');
+const Review = require('./models/review');
 
 module.exports.isLoggedIn = (req, res, next) => {
         if(!req.isAuthenticated()) {
@@ -19,10 +20,22 @@ module.exports.saveRedirectUrl = (req, res, next) => {
 module.exports.isOwner = async (req, res, next) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
-    let currUser = req.user;
-    if(currUser && !listing.owner._id.equals(req.user._id)) {
+    let currentUser = req.user;
+    if(currentUser && !listing.owner._id.equals(req.user._id)) {
         req.flash('error', 'You are not the owner of this listing.');
         return res.redirect(`/listings/${id}`);
     }
     next();
 }
+
+module.exports.isReviewAuthor = async (req, res, next) => {
+    let { id, reviewId } = req.params;
+    let review = await Review.findById(reviewId);
+
+    if (!review.author.equals(res.locals.currentUser._id)) {
+        req.flash("error", "You are not the author of this review");
+        return res.redirect(`/listings/${id}`);
+    }
+
+    next();
+};
