@@ -1,3 +1,5 @@
+const Listing = require('./models/listing');
+
 module.exports.isLoggedIn = (req, res, next) => {
         if(!req.isAuthenticated()) {
         req.session.redirecturl = req.originalUrl;
@@ -10,6 +12,17 @@ module.exports.isLoggedIn = (req, res, next) => {
 module.exports.saveRedirectUrl = (req, res, next) => {
     if(req.session.redirecturl) {
         res.locals.redirecturl = req.session.redirecturl;
+    }
+    next();
+}
+
+module.exports.isOwner = async (req, res, next) => {
+    let { id } = req.params;
+    let listing = await Listing.findById(id);
+    let currUser = req.user;
+    if(currUser && !listing.owner._id.equals(req.user._id)) {
+        req.flash('error', 'You are not the owner of this listing.');
+        return res.redirect(`/listings/${id}`);
     }
     next();
 }

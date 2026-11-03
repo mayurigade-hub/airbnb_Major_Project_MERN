@@ -5,6 +5,7 @@ const ExpressError = require('../utils/ExpressError');
 const { listingSchema, reviewSchema } = require('../schema.js');
 const Listing = require('../models/listing');
 const { isLoggedIn } = require('../middleware.js');
+const { isOwner } = require('../middleware.js');
 
 const validateListing = (req, res, next) => {
     let { error } = listingSchema.validate(req.body);
@@ -53,7 +54,7 @@ router.post('/',
 }));
 
 //Edit route
-router.get('/:id/edit', isLoggedIn, wrapAsync(async (req, res) => {
+router.get('/:id/edit', isLoggedIn, isOwner, wrapAsync(async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findById(id);
         if (!listing) {
@@ -67,6 +68,7 @@ router.get('/:id/edit', isLoggedIn, wrapAsync(async (req, res) => {
 router.put('/:id', 
     validateListing,
     isLoggedIn,
+    isOwner,
     wrapAsync(async (req, res) => {
     const { id } = req.params;
     const updatedListing = await Listing.findByIdAndUpdate(id, req.body.listing, { new: true });
@@ -75,7 +77,7 @@ router.put('/:id',
 }));
 
 //Delete route
-router.delete('/:id', isLoggedIn, wrapAsync(async (req, res) => {
+router.delete('/:id', isLoggedIn, isOwner, wrapAsync(async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findByIdAndDelete(id);
     req.flash('success', 'Successfully deleted the listing');
