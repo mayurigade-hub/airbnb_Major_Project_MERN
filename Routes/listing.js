@@ -23,70 +23,31 @@ const ListingController = require('../Controllers/listing.js') ;
 router.get('/', wrapAsync(ListingController.index));
 
 //New Route 
-router.get('/new', isLoggedIn, (req, res) => {
-    res.render('listings/new.ejs');
-});
+router.get('/new', isLoggedIn, ListingController.new);
 
 //Show route
-router.get('/:id', wrapAsync(async (req, res) => {
-    const { id } = req.params;
-    const listing = await Listing.findById(id)
-    .populate({ 
-        path: 'reviews', 
-        populate: { path: 'author' } 
-    })
-        .populate('owner');
-        if (!listing) {
-        req.flash('error', 'Listing not found');
-        return res.redirect('/listings');
-    }
-    console.log(listing);
-    res.render('listings/show.ejs', { listing });
-}));
+router.get('/:id', wrapAsync(ListingController.show));
 
 
 //Create route
 router.post('/',
     validateListing,
     isLoggedIn,
-    wrapAsync(async (req, res) => {
-    const newListing = new Listing(req.body.listing);
-    newListing.owner = req.user._id;
-    await newListing.save();
-    req.flash('success', 'Successfully created a new listing');
-    res.redirect('/listings');
-}));
+    wrapAsync(ListingController.create)
+);
 
 //Edit route
-router.get('/:id/edit', isLoggedIn, isOwner, wrapAsync(async (req, res) => {
-    const { id } = req.params;
-    const listing = await Listing.findById(id);
-        if (!listing) {
-        req.flash('error', 'Listing not found');
-        return res.redirect('/listings');
-    }
-    res.render('listings/edit.ejs', { listing });
-}));
+router.get('/:id/edit', isLoggedIn, isOwner, wrapAsync(ListingController.edit));
 
 //update route
 router.put('/:id', 
     validateListing,
     isLoggedIn,
     isOwner,
-    wrapAsync(async (req, res) => {
-    const { id } = req.params;
-    const updatedListing = await Listing.findByIdAndUpdate(id, req.body.listing, { new: true });
-    req.flash('success', 'Successfully updated the listing');
-    res.redirect(`/listings/${updatedListing._id}`);
-}));
+    wrapAsync(ListingController.update));
 
 //Delete route
-router.delete('/:id', isLoggedIn, isOwner, wrapAsync(async (req, res) => {
-    const { id } = req.params;
-    const listing = await Listing.findByIdAndDelete(id);
-    req.flash('success', 'Successfully deleted the listing');
-    res.redirect('/listings');
-}));
+router.delete('/:id', isLoggedIn, isOwner, wrapAsync(ListingController.delete));
 
 router.get('/', (req, res) => {
     res.send('Hi, I am root');
