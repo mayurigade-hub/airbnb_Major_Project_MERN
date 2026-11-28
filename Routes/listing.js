@@ -32,7 +32,7 @@ router
 router.get('/new', isLoggedIn, ListingController.new);
 
 router
-.route(':id')
+.route('/:id')
 .get(wrapAsync(ListingController.show))
 .put(validateListing,
     isLoggedIn,
