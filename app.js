@@ -26,6 +26,7 @@ const sessionOptions = {
 
 app.use(session(sessionOptions));
 app.use(flash());
+app.use(express.json());// to parse incoming JSON requests from postman or other clients
 
 app.use(passport.initialize());
 app.use(passport.session());

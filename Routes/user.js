@@ -17,12 +17,12 @@ router.post(
             const newUser = new User({ email, username });
             const registeredUser = await User.register(newUser, password);
             console.log(registeredUser);
-            res.login(registeredUser, (err) => {
+            req.login(registeredUser, (err) => {
                 if (err) {
                     return next(err);
                 }
                 req.flash("success", "Welcome to Wanderlust!");
-                res.redirect(res.locals.redirecturl);
+                res.redirect(res.locals.redirecturl || "/listings");
             });
 
         } catch (e) {
