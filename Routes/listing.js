@@ -17,11 +17,10 @@ const validateListing = (req, res, next) => {
     }
 }
 
+const ListingController = require('../Controllers/listing.js') ;
+
 //Index Route
-router.get('/', wrapAsync(async (req, res) => {
-    const allListing = await Listing.find({});
-    res.render('listings/index.ejs', { allListing });
-}));
+router.get('/', wrapAsync(ListingController.index));
 
 //New Route 
 router.get('/new', isLoggedIn, (req, res) => {
