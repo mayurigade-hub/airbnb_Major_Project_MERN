@@ -5,19 +5,19 @@ const { saveRedirectUrl } = require('../middleware');
 
 const UserController = require('../Controllers/users.js') ;
 
-router.get('/signup', (req, res) => {
+router
+.route('/signup')
+.get((req, res) => {
     res.render("User/signup.ejs");
-});
-
-router.post(
-    "/signup",
+})
+.post(
     wrapAsync(UserController.signup)
 );
 
-router.get('/login', UserController.renderLogin);
-
-router.post(
-    "/login",
+router
+.route('/login')
+.get(UserController.renderLogin)
+.post(
     saveRedirectUrl,
     UserController.login
 );

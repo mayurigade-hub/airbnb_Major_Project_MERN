@@ -19,35 +19,29 @@ const validateListing = (req, res, next) => {
 
 const ListingController = require('../Controllers/listing.js') ;
 
-//Index Route
-router.get('/', wrapAsync(ListingController.index));
-
-//New Route 
-router.get('/new', isLoggedIn, ListingController.new);
-
-//Show route
-router.get('/:id', wrapAsync(ListingController.show));
-
-
-//Create route
-router.post('/',
+router
+.route('/')
+.get(wrapAsync(ListingController.index))
+.post(
     validateListing,
     isLoggedIn,
     wrapAsync(ListingController.create)
 );
 
-//Edit route
-router.get('/:id/edit', isLoggedIn, isOwner, wrapAsync(ListingController.edit));
+//New Route 
+router.get('/new', isLoggedIn, ListingController.new);
 
-//update route
-router.put('/:id', 
-    validateListing,
+router
+.route(':id')
+.get(wrapAsync(ListingController.show))
+.put(validateListing,
     isLoggedIn,
     isOwner,
-    wrapAsync(ListingController.update));
+    wrapAsync(ListingController.update))
+.delete(isLoggedIn, isOwner, wrapAsync(ListingController.delete));
 
-//Delete route
-router.delete('/:id', isLoggedIn, isOwner, wrapAsync(ListingController.delete));
+//Edit route
+router.get('/:id/edit', isLoggedIn, isOwner, wrapAsync(ListingController.edit));
 
 router.get('/', (req, res) => {
     res.send('Hi, I am root');
