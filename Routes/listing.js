@@ -18,15 +18,24 @@ const validateListing = (req, res, next) => {
 }
 
 const ListingController = require('../Controllers/listing.js') ;
+const multer  = require('multer')
+const upload = multer({ dest: 'uploads/' })
 
 router
 .route('/')
 .get(wrapAsync(ListingController.index))
-.post(
-    validateListing,
-    isLoggedIn,
-    wrapAsync(ListingController.create)
-);
+// .post(
+//     validateListing,
+//     isLoggedIn,
+//     wrapAsync(ListingController.create)
+// );
+.post(upload.single('listing[image][filename]'), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({ error: 'No image file was uploaded' });
+    }
+
+    res.json(req.file);
+})
 
 //New Route 
 router.get('/new', isLoggedIn, ListingController.new);
