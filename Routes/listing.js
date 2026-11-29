@@ -19,7 +19,8 @@ const validateListing = (req, res, next) => {
 
 const ListingController = require('../Controllers/listing.js') ;
 const multer  = require('multer')
-const upload = multer({ dest: 'uploads/' })
+const { storage } = require('../cloudinaryConfig');
+const upload = multer({ storage })
 
 router
 .route('/')
