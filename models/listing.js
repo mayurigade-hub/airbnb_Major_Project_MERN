@@ -10,14 +10,7 @@ const listingSchema = new Schema({
   description: String,
   image: {
     filename: String,
-    url: {
-      type: String,
-      default: "https://tse4.mm.bing.net/th/id/OIP.tT7UG7QNOQKvijhtgqq2lAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-      set: (v) => 
-        v === ""
-        ? "https://tse4.mm.bing.net/th/id/OIP.tT7UG7QNOQKvijhtgqq2lAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-        : v
-    }
+    url: String
   }, 
   price: {
     type: Number,

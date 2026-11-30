@@ -25,18 +25,12 @@ const upload = multer({ storage })
 router
 .route('/')
 .get(wrapAsync(ListingController.index))
-// .post(
-//     validateListing,
-//     isLoggedIn,
-//     wrapAsync(ListingController.create)
-// );
-.post(upload.single('listing[image][filename]'), (req, res) => {
-    if (!req.file) {
-        return res.status(400).json({ error: 'No image file was uploaded' });
-    }
-
-    res.json(req.file);
-})
+.post(
+    isLoggedIn,
+    upload.single('listing[image][filename]'),
+    validateListing,
+    wrapAsync(ListingController.create)
+);
 
 //New Route 
 router.get('/new', isLoggedIn, ListingController.new);
@@ -52,9 +46,5 @@ router
 
 //Edit route
 router.get('/:id/edit', isLoggedIn, isOwner, wrapAsync(ListingController.edit));
-
-router.get('/', (req, res) => {
-    res.send('Hi, I am root');
-});
 
 module.exports = router;

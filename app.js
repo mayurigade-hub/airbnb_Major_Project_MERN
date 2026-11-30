@@ -4,8 +4,6 @@ if(process.env.NODE_ENV !== 'production') {
 
 console.log(process.env.SECRET);
 
-
-
 const express = require('express');
 const app = express();
 const ejs = require('ejs'); 
