@@ -43,7 +43,9 @@ module.exports.edit = async (req, res) => {
         req.flash('error', 'Listing not found');
         return res.redirect('/listings');
     }
-    res.render('listings/edit.ejs', { listing });
+    let originalImageUrl = listing.image.url;
+    originalImageUrl = originalImageUrl.replace('/upload/', '/upload/w_400,h_400,c_fill/');
+    res.render('listings/edit.ejs', { listing, originalImageUrl });
 }
 
 module.exports.update = async (req, res) => {
