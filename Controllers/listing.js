@@ -49,6 +49,12 @@ module.exports.edit = async (req, res) => {
 module.exports.update = async (req, res) => {
     const { id } = req.params;
     const updatedListing = await Listing.findByIdAndUpdate(id, req.body.listing, { new: true });
+    if(typeof req.file != "undefined") {
+    let url = req.file.path;
+    let filename = req.file.filename;
+    updatedListing.image = { url, filename };
+    updatedListing.save();
+    }
     req.flash('success', 'Successfully updated the listing');
     res.redirect(`/listings/${updatedListing._id}`);
 }

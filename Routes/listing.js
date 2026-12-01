@@ -38,9 +38,11 @@ router.get('/new', isLoggedIn, ListingController.new);
 router
 .route('/:id')
 .get(wrapAsync(ListingController.show))
-.put(validateListing,
+.put(
     isLoggedIn,
     isOwner,
+    upload.single('listing[image][filename]'),
+    validateListing,
     wrapAsync(ListingController.update))
 .delete(isLoggedIn, isOwner, wrapAsync(ListingController.delete));
 
