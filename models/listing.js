@@ -28,7 +28,18 @@ const listingSchema = new Schema({
   owner: {
     type: Schema.Types.ObjectId,
     ref: 'User'
-  }
+  },
+  geometry: {
+    type: {
+      type: String,
+      enum: ['Point'], // 'geometry.type' must be 'Point'
+      required: true
+    },
+    coordinates: {
+      type: [Number],
+      required: true
+    },
+  },
 });
 
 listingSchema.post('findOneAndDelete', async function (listing){
