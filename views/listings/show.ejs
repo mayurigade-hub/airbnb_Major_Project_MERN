@@ -1,4 +1,7 @@
 <% layout('/layouts/boilerplate')%>
+    <script> 
+         const Token = "<%= process.env.MAP_LINK %>";
+    </script>
     <div class="row mt-3">
     <div class="col-8 offset-3">
     <h3><%= listing.title %></h3>
@@ -72,6 +75,7 @@
 
     <br/> <br/>
 
+    <% if (listing.reviews.length > 0) { %>
     <p><b>All Reviews</b></p>
     <div class="row">
     <% for(review of listing.reviews) { %>
@@ -89,8 +93,13 @@
             </div>
         </div>
     <% } %>
-
     </div>
-    </div>
+    <% } %>
     </div>
 </div>
+<div class="col-8 offset-3 mb-3">
+    <h3>Where you we'll be</h3>
+    <div id="map"></div>
+</div>
+
+<script src=" /js/map.js"></script>

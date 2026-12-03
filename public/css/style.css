@@ -118,3 +118,8 @@ body {
     padding-left:0;
     padding-right:0;
 }
+
+#map {
+    height: 800px;
+    width: 80vh;
+}
