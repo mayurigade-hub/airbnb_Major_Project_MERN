@@ -3,11 +3,11 @@
         const Token = "<%= process.env.MAP_LINK %>";
         const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
     </script>
-    <div class="row mt-3">
-    <div class="col-8 offset-3">
+    <div class="listing-detail-content mt-3">
+    <div>
     <h3><%= listing.title %></h3>
     </div>
-    <div class="card col-6 offset-3 show-card listing-card">
+    <div class="card show-card listing-card">
     <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image">
     <div class="card-body">
         <p class="card-text">Owned by <%= listing.owner.username %></p>
@@ -20,17 +20,17 @@
     </div>
     <br/>
     <% if (currentUser && currentUser._id.equals(listing.owner._id)) { %>
-    <div class="btns">
+    <div class="btns mb-3">
     <a href="/listings/<%= listing._id %>/edit"
-    class="btn btn-dark col-1 offset-3 edt-btn"
+    class="btn btn-dark edt-btn"
     >Edit</a>
     <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-    <button class="btn btn-dark offset-4">Delete</button>
+    <button class="btn btn-dark">Delete</button>
     </form>
     </div>
     <% } %>
 
-    <div class="col-8 offset-3 mb-3">
+    <div class="mb-3">
     <hr/>
     <% if (currentUser) { %>
     <h4>Leave a Review</h4>
@@ -80,7 +80,7 @@
     <p><b>All Reviews</b></p>
     <div class="row">
     <% for(review of listing.reviews) { %>
-        <div class="card col-5 ms-3 mb-3">
+        <div class="card col-12 col-md-5 ms-md-3 mb-3">
             <div class="card-body">
                 <h5 class="card-title">@<%= review.author.username %></h5>
                 <p class="card-text"><%= review.comment %></p>
@@ -98,7 +98,7 @@
     <% } %>
     </div>
 </div>
-<div class="col-8 offset-3 mb-3">
+<div class="listing-detail-content mb-3">
     <h3>Where you we'll be</h3>
     <div id="map"></div>
 </div>

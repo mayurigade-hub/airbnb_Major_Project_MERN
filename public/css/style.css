@@ -1,18 +1,37 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: "Plus Jakarta Sans", sans-serif !important;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
-.container {
+body > .container {
     flex: 1;
+    width: 100%;
 }
 
-/* Navbar */
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
 .navbar {
-    height: 5rem;
-    background-color: #ffffff;
+    min-height: 5rem;
+    background-color: #fff;
+}
+
+.navbar .container-fluid {
+    gap: 0.75rem;
 }
 
 .fa-compass {
@@ -20,15 +39,13 @@ body {
     font-size: 2rem;
 }
 
-.nav-link{
-    color: #222222 !important;
+.nav-link {
+    color: #222 !important;
 }
 
-/* Footer */
-/* Footer */
 .f-info-links a {
     text-decoration: none;
-    color: #222222;
+    color: #222;
 }
 
 .f-info-links a:hover {
@@ -36,7 +53,8 @@ body {
 }
 
 .f-info-links,
-.f-info-socials, .f-info-brand {
+.f-info-socials,
+.f-info-brand {
     width: 100%;
     display: flex;
     align-items: center;
@@ -45,23 +63,25 @@ body {
 
 .f-info-socials i {
     font-size: 1.2rem;
-    margin-right: 1rem;
+    margin: 0 0.5rem;
 }
 
 .f-info {
     text-align: center;
-    height: 8rem;
+    min-height: 8rem;
+    padding: 1rem;
     background-color: #ebebeb;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: space-evenly;
+    align-items: center;
+    row-gap: 0.35rem;
 }
 
-/* Card */
 .listing-card {
     border: none !important;
     margin-bottom: 2rem;
+    min-width: 0;
 }
 
 .card-img-top {
@@ -78,48 +98,264 @@ body {
     font-weight: 400 !important;
 }
 
-.listing-link{
+.listing-link {
+    display: block;
+    min-width: 0;
+    color: inherit;
     text-decoration: none !important;
 }
 
-/* card-effect */
 .card-img-overlay {
     opacity: 0;
 }
 
-
 .card-img-overlay:hover {
     opacity: 0.2;
-    background-color: #ffffff;
+    background-color: #fff;
 }
 
-/* New page */
-.add-btn{
-    background-color: #fe4248 !important; 
+.add-btn,
+.edt-btn {
+    background-color: #fe4248 !important;
     border: none !important;
 }
 
-/* Edit listing */
-.edt-btn{
-    background-color: #fe4248 !important; 
-    border: none !important;
-}
-
-/* Show page  */
 .show-img {
-    height:30vh;
+    height: clamp(15rem, 38vw, 30rem);
 }
 
 .btns {
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
-.show-card{
-    padding-left:0;
-    padding-right:0;
+.show-card {
+    padding-left: 0;
+    padding-right: 0;
 }
 
 #map {
-    height: 800px;
-    width: 80vh;
+    height: clamp(18rem, 55vw, 32rem);
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0.75rem;
+}
+
+#filters {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.filter-list {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.filter-list::-webkit-scrollbar {
+    display: none;
+}
+
+.filter {
+    flex: 0 0 auto;
+    text-align: center;
+    min-width: 3.5rem;
+    margin: 0;
+    padding: 0.35rem 0.25rem 0.5rem;
+    opacity: 0.7;
+    border-bottom: 2px solid transparent;
+    transition: opacity 140ms ease, border-color 140ms ease;
+}
+
+.filter:hover {
+    opacity: 1;
+    cursor: pointer;
+    border-bottom-color: #222;
+}
+
+.filter i {
+    font-size: 1.1rem;
+}
+
+.filter p {
+    font-size: 0.8rem;
+    white-space: nowrap;
+    margin: 0.35rem 0 0;
+}
+
+.tax-info {
+    display: none;
+}
+
+.tax-toggle {
+    flex: 0 0 auto;
+    border: 1px solid #dedede;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.65rem 0.9rem;
+    min-height: 2.75rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+}
+
+.tax-toggle .form-check.form-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 1.25rem;
+    margin: 0;
+    padding-left: 2.5rem;
+}
+
+.tax-toggle .form-check-input {
+    cursor: pointer;
+    margin-top: 0;
+    margin-left: -2.5rem;
+}
+
+.tax-toggle .form-check-label {
+    white-space: nowrap;
+    color: #444;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.btn-search {
+    background-color: #ff424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.btn-search:hover {
+    background-color: #ff424d;
+    color: #fff;
+}
+
+.btn-search i {
+    margin-right: 0.5rem;
+}
+
+.search-input {
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    min-width: 0;
+}
+
+/* Listing detail page uses a narrower content column on wide screens. */
+.listing-detail-content {
+    width: min(100% - 1.5rem, 50rem);
+    margin-inline: auto;
+}
+
+@media (max-width: 767.98px) {
+    .navbar {
+        min-height: 4rem;
+    }
+
+    .navbar-collapse {
+        padding: 0.75rem 0 1rem;
+    }
+
+    .navbar-collapse .navbar-nav {
+        width: 100%;
+    }
+
+    .navbar-collapse form {
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+
+    .navbar-collapse form .search-input {
+        flex: 1;
+    }
+
+    .navbar-collapse .ms-auto {
+        margin-left: 0 !important;
+    }
+
+    #filters {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.65rem;
+        padding: 0.5rem 0;
+    }
+
+    .filter-list {
+        width: calc(100% + 1rem);
+        margin-inline: -0.5rem;
+        padding: 0 0.5rem 0.25rem;
+        gap: 1.25rem;
+    }
+
+    .filter {
+        min-width: 3.75rem;
+    }
+
+    .tax-toggle {
+        align-self: flex-start;
+        padding: 0.55rem 0.75rem;
+    }
+
+    .listing-card {
+        margin-bottom: 1.5rem;
+    }
+
+    .listing-card .card-img-top {
+        height: clamp(15rem, 68vw, 24rem) !important;
+    }
+
+    .listing-detail-content {
+        width: 100%;
+    }
+
+    .show-card {
+        padding-inline: 0 !important;
+    }
+
+    .btns .btn,
+    .btns form,
+    .btns form button {
+        flex: 1;
+    }
+
+    .btns .btn,
+    .btns form button {
+        width: 100%;
+    }
+
+    #map {
+        height: 20rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body > .container {
+        padding-inline: 1rem;
+    }
+
+    .f-info {
+        min-height: 7rem;
+        font-size: 0.9rem;
+    }
+
+    .card-text {
+        overflow-wrap: anywhere;
+    }
+
 }
