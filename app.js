@@ -30,7 +30,7 @@ const ExpressError = require('./utils/ExpressError');
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
-        secret: "mysecretcode",
+        secret: process.env.SECRET_KEY,
     },
     touchAfter: 24 * 60 * 60, // time period in seconds
 });
@@ -41,7 +41,7 @@ store.on("error", () => {
 
 const sessionOptions = { 
     store,
-    secret: "mysecretcode",
+    secret: process.env.SECRET_KEY,
     resave: false,
     saveUninitialized: true,
     cookie: {
