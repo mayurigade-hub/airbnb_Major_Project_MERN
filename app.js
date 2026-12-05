@@ -1,8 +1,15 @@
+require('node:dns').setServers(['1.1.1.1', '8.8.8.8']);
 if(process.env.NODE_ENV !== 'production') {
   require('dotenv').config();
 }
 
 console.log(process.env.SECRET);
+
+const dbUrl = process.env.ATLAS_URL 
+
+async function main() {
+  await mongoose.connect(dbUrl);
+}
 
 const express = require('express');
 const app = express();
@@ -10,6 +17,7 @@ const ejs = require('ejs');
 const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
 const session = require('express-session');
+const MongoStore = require('connect-mongo').default;
 const flash = require("connect-flash");
 const passport = require('passport');
 const LocalStrategy = require('passport-local');
@@ -19,7 +27,20 @@ const mongoose = require('mongoose');
 const path = require('path');
 const ExpressError = require('./utils/ExpressError');
 
+const store = MongoStore.create({
+    mongoUrl: dbUrl,
+    crypto: {
+        secret: "mysecretcode",
+    },
+    touchAfter: 24 * 60 * 60, // time period in seconds
+});
+
+store.on("error", () => {
+    console.log("Session store error");
+});
+
 const sessionOptions = { 
+    store,
     secret: "mysecretcode",
     resave: false,
     saveUninitialized: true,
@@ -63,9 +84,7 @@ main().then(() => {
     console.error('Error connecting to MongoDB:', err);
 });
 
-async function main() {
-  await mongoose.connect('mongodb://127.0.0.1:27017/wanderlust');
-}
+
 
 const listingsRouter = require('./Routes/listing.js');
 const reviewsRouter = require('./Routes/review.js');
