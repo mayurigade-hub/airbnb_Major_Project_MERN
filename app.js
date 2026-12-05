@@ -94,6 +94,10 @@ app.use('/listings', listingsRouter);
 app.use('/listings/:id/reviews', reviewsRouter);
 app.use('/', usersRouter);
 
+app.get('/', (req, res) => {
+    res.redirect('/listings');
+});
+
 //creating a demo user for testing the authentication system
 app.get('/demouser', async(req, res) => {
     let fakeUser = new User({
